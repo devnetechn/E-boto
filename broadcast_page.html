@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Live Stream Monitor - SOCSARGEN Annual Voting</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="http://localhost/voting/public/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            background: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            padding-top: 60px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Main content wrapper */
+        .main-wrapper {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            border-bottom: none;
+            min-height: 60px;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff !important;
+            height: 60px;
+        }
+        .navbar-brand img {
+            margin-right: 10px;
+        }
+        .navbar-nav > li > a {
+            color: #fff !important;
+            padding: 20px 15px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            height: 60px;
+            line-height: 20px;
+        }
+        .navbar-nav > li > a:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+        .navbar-btn {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Footer - Sticky at bottom */
+        .footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Alert auto-hide animation */
+        .alert-auto-hide {
+            animation: fadeOut 0.5s ease-in-out 2s forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; display: none; }
+        }
+
+        /* Mobile hamburger fix */
+        .navbar-toggle {
+            margin-top: 13px;
+            border-color: rgba(255,255,255,0.3);
+        }
+        .navbar-toggle .icon-bar {
+            background-color: #fff;
+        }
+
+        /* Mobile dropdown */
+        @media (max-width: 767px) {
+            .navbar-collapse {
+                background: linear-gradient(135deg, #1b5e20, #2e7d32);
+                border: none;
+                padding: 10px 0;
+            }
+            .navbar-nav {
+                margin: 0;
+            }
+            .navbar-nav > li > a {
+                text-align: center;
+                padding: 12px 15px;
+                height: auto;
+                line-height: normal;
+            }
+            .navbar-nav > li > a.btn {
+                margin: 10px 15px;
+                display: block;
+            }
+        }
+    </style>
+
+            <style>.broadcast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.broadcast-header h3 {
+    margin: 0;
+    font-weight: 600;
+}
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.status-badge.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+.status-badge.inactive {
+    background: #ffebee;
+    color: #c62828;
+}
+.viewer-count {
+    font-size: 14px;
+    color: #666;
+    margin-left: 10px;
+}
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.video-card {
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+.video-card video {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+.video-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.video-label .conn-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+.conn-status.connected { background: #4caf50; }
+.conn-status.connecting { background: #ff9800; }
+.conn-status.failed { background: #f44336; }
+.unmute-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+}
+.unmute-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+.empty-state h4 {
+    color: #666;
+    margin-bottom: 10px;
+}</style>
+    </head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-main">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="http://localhost/voting/public/admin" class="navbar-brand">
+                    <img src="http://localhost/voting/public/images/sch.png" alt="SOCSARGEN Logo" width="50" height="50">
+                    SOCSARGEN Annual E-BOTO
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar-collapse-main">
+                <ul class="nav navbar-nav navbar-right">
+                                            <li><a href="http://localhost/voting/public/admin">Home</a></li>
+                        <li><a href="http://localhost/voting/public/admin/voters/upload">Add Voters</a></li>
+                        <li><a href="http://localhost/voting/public/admin/candidates">Add Candidate</a></li>
+                        <li><a href="http://localhost/voting/public/admin/voters">Voters</a></li>
+                        <li><a href="http://localhost/voting/public/admin/results">Results</a></li>
+                        <li><a href="http://localhost/voting/public/admin/hall-of-fame">Hall of Fame</a></li>
+                        <li><a href="http://localhost/voting/public/admin/broadcast">Live Stream</a></li>
+                                        <li><a href="http://localhost/voting/public/logout" class="btn btn-danger navbar-btn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Flash Message - Auto Hide -->
+                    <div class="container" style="margin-top: 20px;">
+                <div id="flash-alert" class="alert alert-success alert-dismissible alert-auto-hide">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    Welcome admin!                </div>
+            </div>
+        
+        <!-- Main Content -->
+        <div class="container-fluid">
+            
+<div style="padding: 20px;">
+    <div class="card">
+        <div class="broadcast-header">
+            <div>
+                <h3>Live Stream Monitor</h3>
+                <span class="viewer-count" id="viewerCount">0 students connected</span>
+            </div>
+            <div>
+                <span id="statusBadge" class="status-badge inactive">Inactive</span>
+                <button id="btnStart" class="btn btn-success" style="margin-left: 10px;" onclick="startSession()">Start Session</button>
+                <button id="btnStop" class="btn btn-danger" style="margin-left: 5px; display:none;" onclick="stopSession()">End Session</button>
+            </div>
+        </div>
+
+        <div id="videoGrid" class="video-grid"></div>
+
+        <div id="emptyState" class="empty-state">
+            <h4>No Active Session</h4>
+            <p>Click "Start Session" to allow students to stream their cameras.</p>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <small>&copy; <span id="year"></span> SOCSARGEN Annual - E-Boto System</small>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script src="http://localhost/voting/public/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Auto-hide flash message after 2 seconds
+        setTimeout(function() {
+            var alert = document.getElementById('flash-alert');
+            if (alert) {
+                alert.style.display = 'none';
+            }
+        }, 2500);
+    </script>
+
+            <script>var BROADCAST_BASE = "http:\/\/localhost\/voting\/public";
+document.addEventListener('DOMContentLoaded', function() {
+    var BASE = BROADCAST_BASE;
+    var isSessionActive = false;
+    var pollInterval = null;
+    var peerConnections = {};
+    var processedStudents = {};
+
+    var iceServers = {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+    };
+
+    checkStatus();
+
+    function checkStatus() {
+        $.get(BASE + '/api/broadcast/status', function(data) {
+            if (data.active) {
+                isSessionActive = true;
+                showActive();
+                startPolling();
+            } else {
+                isSessionActive = false;
+                showInactive();
+            }
+        });
+    }
+
+    function showActive() {
+        document.getElementById('statusBadge').className = 'status-badge active';
+        document.getElementById('statusBadge').textContent = 'Active';
+        document.getElementById('btnStart').style.display = 'none';
+        document.getElementById('btnStop').style.display = 'inline-block';
+        document.getElementById('emptyState').style.display = 'none';
+    }
+
+    function showInactive() {
+        document.getElementById('statusBadge').className = 'status-badge inactive';
+        document.getElementById('statusBadge').textContent = 'Inactive';
+        document.getElementById('btnStart').style.display = 'inline-block';
+        document.getElementById('btnStop').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'block';
+        document.getElementById('videoGrid').innerHTML = '';
+    }
+
+    window.startSession = function() {
+        $.post(BASE + '/api/broadcast/start', function(data) {
+            if (data.success) {
+                isSessionActive = true;
+                showActive();
+                startPolling();
+            }
+        });
+    };
+
+    window.stopSession = function() {
+        if (!confirm('End the broadcast session? All student streams will disconnect.')) return;
+        stopPolling();
+        closeAllConnections();
+        $.post(BASE + '/api/broadcast/stop', function(data) {
+            if (data.success) {
+                isSessionActive = false;
+                processedStudents = {};
+                showInactive();
+            }
+        });
+    };
+
+    function startPolling() {
+        if (pollInterval) return;
+        pollForStudents();
+        pollInterval = setInterval(pollForStudents, 2000);
+    }
+
+    function stopPolling() {
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+    }
+
+    function pollForStudents() {
+        $.get(BASE + '/api/broadcast/students', function(data) {
+            if (!data.students) return;
+            var count = Object.keys(peerConnections).length;
+            document.getElementById('viewerCount').textContent = count + ' student' + (count !== 1 ? 's' : '') + ' connected';
+
+            data.students.forEach(function(student) {
+                if (!processedStudents[student.student_id]) {
+                    processedStudents[student.student_id] = true;
+                    handleStudentOffer(student);
+                }
+            });
+        });
+    }
+
+    function handleStudentOffer(student) {
+        var pc = new RTCPeerConnection(iceServers);
+        peerConnections[student.student_id] = pc;
+
+        addVideoCard(student.student_id, student.student_name);
+
+        pc.ontrack = function(event) {
+            var video = document.getElementById('video-' + student.student_id);
+            if (video && event.streams && event.streams[0]) {
+                video.srcObject = event.streams[0];
+            }
+        };
+
+        pc.oniceconnectionstatechange = function() {
+            updateConnectionStatus(student.student_id, pc.iceConnectionState);
+            if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') {
+                removeVideoCard(student.student_id);
+                delete peerConnections[student.student_id];
+                delete processedStudents[student.student_id];
+            }
+        };
+
+        var offer;
+        try {
+            offer = JSON.parse(student.offer);
+        } catch(e) {
+            console.error('Invalid offer from', student.student_id);
+            return;
+        }
+
+        pc.setRemoteDescription(new RTCSessionDescription(offer))
+            .then(function() {
+                return pc.createAnswer();
+            })
+            .then(function(answer) {
+                return pc.setLocalDescription(answer);
+            })
+            .then(function() {
+                return waitForICE(pc, 10000);
+            })
+            .then(function() {
+                var answerSDP = JSON.stringify(pc.localDescription);
+                $.ajax({
+                    url: BASE + '/api/broadcast/answer',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        student_id: student.student_id,
+                        answer: answerSDP
+                    }),
+                    success: function() {
+                        updateConnectionStatus(student.student_id, 'connected');
+                        updateViewerCount();
+                    }
+                });
+            })
+            .catch(function(err) {
+                console.error('WebRTC error for', student.student_id, err);
+                updateConnectionStatus(student.student_id, 'failed');
+            });
+    }
+
+    function waitForICE(pc, timeout) {
+        return new Promise(function(resolve) {
+            if (pc.iceGatheringState === 'complete') {
+                resolve();
+                return;
+            }
+            var timer = setTimeout(resolve, timeout);
+            pc.onicegatheringstatechange = function() {
+                if (pc.iceGatheringState === 'complete') {
+                    clearTimeout(timer);
+                    resolve();
+                }
+            };
+        });
+    }
+
+    function addVideoCard(studentId, name) {
+        if (document.getElementById('card-' + studentId)) return;
+        var grid = document.getElementById('videoGrid');
+        var card = document.createElement('div');
+        card.className = 'video-card';
+        card.id = 'card-' + studentId;
+        card.innerHTML =
+            '<video id="video-' + studentId + '" autoplay muted playsinline></video>' +
+            '<div class="video-label">' +
+                '<span><span class="conn-status connecting" id="status-' + studentId + '"></span>' + escapeHtml(name || studentId) + '</span>' +
+                '<button class="unmute-btn" onclick="toggleMute(\'' + studentId + '\', this)">Unmute</button>' +
+            '</div>';
+        grid.appendChild(card);
+    }
+
+    function removeVideoCard(studentId) {
+        var card = document.getElementById('card-' + studentId);
+        if (card) {
+            var video = document.getElementById('video-' + studentId);
+            if (video && video.srcObject) {
+                video.srcObject.getTracks().forEach(function(t) { t.stop(); });
+                video.srcObject = null;
+            }
+            card.remove();
+            updateViewerCount();
+        }
+    }
+
+    function updateConnectionStatus(studentId, state) {
+        var dot = document.getElementById('status-' + studentId);
+        if (!dot) return;
+        dot.className = 'conn-status';
+        if (state === 'connected' || state === 'completed') {
+            dot.classList.add('connected');
+        } else if (state === 'checking' || state === 'new' || state === 'connecting') {
+            dot.classList.add('connecting');
+        } else {
+            dot.classList.add('failed');
+        }
+    }
+
+    function updateViewerCount() {
+        var count = document.querySelectorAll('.video-card').length;
+        document.getElementById('viewerCount').textContent = count + ' student' + (count !== 1 ? 's' : '') + ' connected';
+    }
+
+    window.toggleMute = function(studentId, btn) {
+        var video = document.getElementById('video-' + studentId);
+        if (video) {
+            video.muted = !video.muted;
+            btn.textContent = video.muted ? 'Unmute' : 'Mute';
+        }
+    };
+
+    function closeAllConnections() {
+        Object.keys(peerConnections).forEach(function(id) {
+            try {
+                peerConnections[id].close();
+            } catch(e) {}
+            removeVideoCard(id);
+        });
+        peerConnections = {};
+    }
+
+    function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+});</script>
+    </body>
+</html>

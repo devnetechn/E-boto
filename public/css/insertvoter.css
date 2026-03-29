@@ -1,0 +1,195 @@
+/* Navbar */
+.navbar {
+  background-color: #464d88 !important; /* violet */
+  border: none;
+  padding: 8px 20px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: #fff !important;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0;
+}
+
+.navbar-brand img {
+  margin-right: 10px;
+  width: 45px;
+  height: 45px;
+}
+
+.navbar-brand span {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 576px) {
+  .navbar-brand span {
+    font-size: 1rem;
+  }
+}
+
+.navbar-nav > li > a {
+  color: #fff !important;
+  font-weight: bold;
+  padding: 8px 12px;
+}
+
+/* ✅ Correct hamburger for Bootstrap 3 */
+.navbar-toggle {
+  border: none;
+}
+
+.navbar-toggle .icon-bar {
+  background-color: #fff !important; /* white bars */
+}
+
+/* Vote alert */
+.vote-alert {
+  display: none;
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  z-index: 9999;
+  background-color: #28a745;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+/* Header */
+header {
+  background-color: #87CEEB;
+  color: #fff;
+  padding: 30px 20px;
+  border-radius: 8px;
+  margin-top: 80px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 18px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.container {
+  padding-top: 70px;
+}
+
+/* Position list */
+.position-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.position-list a {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+  padding: 12px 25px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.position-list a:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-5px);
+}
+
+/* Results */
+.overall-results {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.excel-export {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+/* Inline form */
+.form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.form-inline button {
+  margin: 6px;
+}
+
+/* Table buttons inline */
+.table td .btn {
+  margin: 2px 2px;
+  white-space: nowrap;
+}
+
+/* 📱 Responsive fixes */
+@media (max-width: 767px) {
+  .form-inline {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form-inline button {
+    width: 100%;
+    max-width: 300px;
+    margin: 8px 0;
+  }
+
+  .form-inline span {
+    display: block;
+    margin: 10px 0;
+    text-align: center;
+  }
+
+  .position-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .position-list a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .excel-export {
+    text-align: center;
+  }
+
+  .navbar-brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .navbar-nav > li {
+    margin: 10px 0;
+  }
+
+  .table td .btn {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+  }
+}

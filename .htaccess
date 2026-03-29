@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Skip if already in public folder or accessing real files
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirect everything to public/index.php
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>

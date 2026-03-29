@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Live Stream - SOCSARGEN Annual Voting</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="http://localhost/voting/public/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            background: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            padding-top: 60px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Main content wrapper */
+        .main-wrapper {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            border-bottom: none;
+            min-height: 60px;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff !important;
+            height: 60px;
+        }
+        .navbar-brand img {
+            margin-right: 10px;
+        }
+        .navbar-nav > li > a {
+            color: #fff !important;
+            padding: 20px 15px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            height: 60px;
+            line-height: 20px;
+        }
+        .navbar-nav > li > a:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+        .navbar-btn {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Footer - Sticky at bottom */
+        .footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Alert auto-hide animation */
+        .alert-auto-hide {
+            animation: fadeOut 0.5s ease-in-out 2s forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; display: none; }
+        }
+
+        /* Mobile hamburger fix */
+        .navbar-toggle {
+            margin-top: 13px;
+            border-color: rgba(255,255,255,0.3);
+        }
+        .navbar-toggle .icon-bar {
+            background-color: #fff;
+        }
+
+        /* Mobile dropdown */
+        @media (max-width: 767px) {
+            .navbar-collapse {
+                background: linear-gradient(135deg, #1b5e20, #2e7d32);
+                border: none;
+                padding: 10px 0;
+            }
+            .navbar-nav {
+                margin: 0;
+            }
+            .navbar-nav > li > a {
+                text-align: center;
+                padding: 12px 15px;
+                height: auto;
+                line-height: normal;
+            }
+            .navbar-nav > li > a.btn {
+                margin: 10px 15px;
+                display: block;
+            }
+        }
+    </style>
+
+            <style>.stream-container {
+    max-width: 700px;
+    margin: 30px auto;
+    text-align: center;
+}
+.stream-container h3 {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.video-preview {
+    width: 100%;
+    max-width: 640px;
+    height: 400px;
+    background: #000;
+    border-radius: 12px;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    display: block;
+}
+.stream-status {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+.stream-status .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.dot.green { background: #4caf50; }
+.dot.orange { background: #ff9800; }
+.dot.red { background: #f44336; }
+.dot.gray { background: #999; }
+.waiting-msg {
+    padding: 60px 20px;
+    color: #888;
+}
+.waiting-msg h4 {
+    color: #666;
+    margin-bottom: 10px;
+}</style>
+    </head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-main">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="http://localhost/voting/public/admin" class="navbar-brand">
+                    <img src="http://localhost/voting/public/images/sch.png" alt="SOCSARGEN Logo" width="50" height="50">
+                    SOCSARGEN Annual E-BOTO
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar-collapse-main">
+                <ul class="nav navbar-nav navbar-right">
+                                            <li><a href="http://localhost/voting/public/admin">Home</a></li>
+                        <li><a href="http://localhost/voting/public/admin/voters/upload">Add Voters</a></li>
+                        <li><a href="http://localhost/voting/public/admin/candidates">Add Candidate</a></li>
+                        <li><a href="http://localhost/voting/public/admin/voters">Voters</a></li>
+                        <li><a href="http://localhost/voting/public/admin/results">Results</a></li>
+                        <li><a href="http://localhost/voting/public/admin/hall-of-fame">Hall of Fame</a></li>
+                        <li><a href="http://localhost/voting/public/admin/broadcast">Live Stream</a></li>
+                                        <li><a href="http://localhost/voting/public/logout" class="btn btn-danger navbar-btn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Flash Message - Auto Hide -->
+        
+        <!-- Main Content -->
+        <div class="container-fluid">
+            
+<div class="stream-container">
+    <div class="card">
+        <h3>Live Stream</h3>
+
+        <div id="waitingState" class="waiting-msg">
+            <h4>Waiting for session...</h4>
+            <p>The admin has not started a broadcast session yet. This page will automatically connect when a session begins.</p>
+        </div>
+
+        <div id="streamState" style="display:none;">
+            <video id="localVideo" class="video-preview" autoplay muted playsinline></video>
+            <div class="stream-status">
+                <span class="dot gray" id="statusDot"></span>
+                <span id="statusText">Initializing...</span>
+            </div>
+            <button id="btnLeave" class="btn btn-danger" onclick="leaveStream()" style="display:none;">Leave Stream</button>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="http://localhost/voting/public/dashboard" class="btn btn-default">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <small>&copy; <span id="year"></span> SOCSARGEN Annual - E-Boto System</small>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script src="http://localhost/voting/public/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Auto-hide flash message after 2 seconds
+        setTimeout(function() {
+            var alert = document.getElementById('flash-alert');
+            if (alert) {
+                alert.style.display = 'none';
+            }
+        }, 2500);
+    </script>
+
+            <script>var STREAM_BASE = "http:\/\/localhost\/voting\/public";
+var STREAM_STUDENT_ID = "admin";
+var STREAM_STUDENT_NAME = "admin";
+document.addEventListener('DOMContentLoaded', function() {
+    var BASE = STREAM_BASE;
+    var studentId = STREAM_STUDENT_ID;
+    var studentName = STREAM_STUDENT_NAME;
+    var pc = null;
+    var localStream = null;
+    var pollStatusInterval = null;
+    var pollAnswerInterval = null;
+    var isStreaming = false;
+
+    var iceServers = {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+    };
+
+    pollStatusInterval = setInterval(checkSession, 3000);
+    checkSession();
+
+    function checkSession() {
+        $.get(BASE + '/api/broadcast/status', function(data) {
+            if (data.active && !isStreaming) {
+                isStreaming = true;
+                if (pollStatusInterval) {
+                    clearInterval(pollStatusInterval);
+                    pollStatusInterval = null;
+                }
+                startStreaming();
+            } else if (!data.active && isStreaming) {
+                cleanup();
+            }
+        });
+    }
+
+    function startStreaming() {
+        document.getElementById('waitingState').style.display = 'none';
+        document.getElementById('streamState').style.display = 'block';
+        setStatus('orange', 'Requesting camera access...');
+
+        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+            .then(function(stream) {
+                localStream = stream;
+                var video = document.getElementById('localVideo');
+                video.srcObject = stream;
+
+                setStatus('orange', 'Creating connection...');
+                createOffer();
+            })
+            .catch(function(err) {
+                console.error('Camera error:', err);
+                setStatus('red', 'Camera access denied. Please allow camera and refresh.');
+            });
+    }
+
+    function createOffer() {
+        pc = new RTCPeerConnection(iceServers);
+
+        localStream.getTracks().forEach(function(track) {
+            pc.addTrack(track, localStream);
+        });
+
+        pc.oniceconnectionstatechange = function() {
+            if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
+                setStatus('green', 'Connected - Streaming to admin');
+                document.getElementById('btnLeave').style.display = 'inline-block';
+
+                $.ajax({ url: BASE + '/api/broadcast/connected', method: 'POST', contentType: 'application/json', data: JSON.stringify({ student_id: studentId }) });
+            } else if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed') {
+                setStatus('red', 'Connection lost');
+            }
+        };
+
+        pc.createOffer()
+            .then(function(offer) {
+                return pc.setLocalDescription(offer);
+            })
+            .then(function() {
+                return waitForICE(pc, 10000);
+            })
+            .then(function() {
+                setStatus('orange', 'Sending offer to admin...');
+                var offerSDP = JSON.stringify(pc.localDescription);
+
+                $.ajax({
+                    url: BASE + '/api/broadcast/join',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        student_id: studentId,
+                        student_name: studentName,
+                        offer: offerSDP
+                    }),
+                    success: function(data) {
+                        if (data.success) {
+                            setStatus('orange', 'Waiting for admin to accept...');
+                            pollForAnswer();
+                        }
+                    },
+                    error: function() {
+                        setStatus('red', 'Failed to register stream');
+                    }
+                });
+            })
+            .catch(function(err) {
+                console.error('Offer creation error:', err);
+                setStatus('red', 'Connection error');
+            });
+    }
+
+    function waitForICE(pc, timeout) {
+        return new Promise(function(resolve) {
+            if (pc.iceGatheringState === 'complete') {
+                resolve();
+                return;
+            }
+            var timer = setTimeout(resolve, timeout);
+            pc.onicegatheringstatechange = function() {
+                if (pc.iceGatheringState === 'complete') {
+                    clearTimeout(timer);
+                    resolve();
+                }
+            };
+        });
+    }
+
+    function pollForAnswer() {
+        pollAnswerInterval = setInterval(function() {
+            $.get(BASE + '/api/broadcast/answer', { student_id: studentId }, function(data) {
+                if (data.answer) {
+                    clearInterval(pollAnswerInterval);
+                    pollAnswerInterval = null;
+
+                    var answer;
+                    try {
+                        answer = JSON.parse(data.answer);
+                    } catch(e) {
+                        console.error('Invalid answer SDP');
+                        return;
+                    }
+
+                    pc.setRemoteDescription(new RTCSessionDescription(answer))
+                        .then(function() {
+                            setStatus('green', 'Connected - Streaming to admin');
+                            document.getElementById('btnLeave').style.display = 'inline-block';
+                        })
+                        .catch(function(err) {
+                            console.error('Remote desc error:', err);
+                            setStatus('red', 'Connection failed');
+                        });
+                }
+            });
+        }, 2000);
+    }
+
+    window.leaveStream = function() {
+        cleanup();
+        window.location.href = BASE + '/dashboard';
+    };
+
+    function cleanup() {
+        isStreaming = false;
+        if (pollAnswerInterval) {
+            clearInterval(pollAnswerInterval);
+            pollAnswerInterval = null;
+        }
+        if (pc) {
+            try { pc.close(); } catch(e) {}
+            pc = null;
+        }
+        if (localStream) {
+            localStream.getTracks().forEach(function(t) { t.stop(); });
+            localStream = null;
+        }
+        var video = document.getElementById('localVideo');
+        if (video) video.srcObject = null;
+
+        document.getElementById('waitingState').style.display = 'block';
+        document.getElementById('streamState').style.display = 'none';
+        document.getElementById('btnLeave').style.display = 'none';
+
+        if (!pollStatusInterval) {
+            pollStatusInterval = setInterval(checkSession, 3000);
+        }
+    }
+
+    function setStatus(color, text) {
+        var dot = document.getElementById('statusDot');
+        dot.className = 'dot ' + color;
+        document.getElementById('statusText').textContent = text;
+    }
+});</script>
+    </body>
+</html>

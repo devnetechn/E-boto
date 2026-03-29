@@ -1,0 +1,76 @@
+.navbar {
+  background-color: #424b8c !important;
+  border: none;
+  padding: 0 20px;
+}
+
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; 
+  padding: 0;
+}
+
+.navbar-header {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: white !important;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.navbar-brand img {
+  margin-right: 10px;
+  width: 45px;
+  height: 45px;
+}
+
+/* Right section (time + user info) */
+.navbar-right-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  font-weight: bold;
+}
+
+.user-info {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.time-display {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 15px;
+  color: white;
+  white-space: nowrap;
+  margin: 0;
+  position: static; /* remove old relative positioning */
+}
+
+/* -------------------- Responsive fixes -------------------- */
+/* Fix for tablet-ish widths 760px–945px */
+@media (min-width: 760px) and (max-width: 945px) {
+  .navbar-right-info {
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+    width: 100%;
+  }
+
+  .time-display,
+  .user-info {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+

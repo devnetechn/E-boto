@@ -1,0 +1,6 @@
+{
+    "require": {
+        "laravel/jetstream": "^5.3",
+        "phpoffice/phpspreadsheet": "^4.4"
+    }
+}

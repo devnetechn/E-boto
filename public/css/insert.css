@@ -1,0 +1,72 @@
+/* Navbar */
+.custom-navbar {
+  background-color: #6f42c1 !important; /* Violet */
+  border: none !important;
+  padding: 8px 20px;
+}
+
+.custom-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.custom-navbar .navbar-brand img {
+  margin-right: 10px;
+  height: 40px;
+  width: auto;
+}
+
+/* Smaller text for the span */
+.custom-navbar .navbar-brand span {
+  font-size: 14px;
+  font-weight: normal;
+  margin-left: 5px;
+  color: #ddd;
+}
+
+/* Nav links */
+.custom-navbar .nav-link,
+.custom-navbar .navbar-nav > li > a {
+  color: #fff !important;
+  font-weight: 600;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.custom-navbar .navbar-nav > li > a:hover {
+  color: #ddd !important;
+}
+
+/* Logout button */
+.btn-logout {
+  padding: 5px 15px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Toggle button (mobile) */
+.navbar-toggle .icon-bar {
+  background-color: #fff;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .custom-navbar .navbar-brand img {
+    height: 35px;
+  }
+  .custom-navbar .nav-link {
+    margin: 8px 0;
+    display: block;
+  }
+  .navbar-nav {
+    text-align: center;
+  }
+  .navbar-nav > li {
+    margin: 10px 0;
+  }
+}

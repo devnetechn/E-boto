@@ -1,0 +1,205 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'san serif', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1b5e20, #2e7d32, #388e3c);
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.candidate-btn, .login-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #17a2b8;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 18px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+
+.candidate-btn:hover, .login-btn:hover {
+  background-color: #138496;
+  text-decoration: none;
+  color: white;
+  transform: scale(1.05);
+}
+
+
+.candidate-btn:active, .login-btn:active {
+  transform: scale(1);
+}
+
+.left {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  background: url('../images/hospital.jpg') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px;
+}
+.left::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(10, 61, 10, 0.7), rgba(27, 94, 32, 0.6), rgba(46, 125, 50, 0.65));
+  z-index: 1;
+}
+
+.left img {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  max-width: 150px;
+}
+
+.right {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 14px;
+  gap: 6px;
+}
+
+.form-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.form-footer {
+  text-align: center;
+  border: 3px solid green;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background: #00c58e;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+@media (min-width: 768px) {
+  .container {
+      max-width: 500px;
+  }
+
+  .left img {
+      max-width: 200px;
+  }
+
+  .right h2 {
+      font-size: 24px;
+  }
+
+  .form-group input {
+      font-size: 16px;
+  }
+
+  .login-btn {
+      font-size: 16px;
+  }
+
+  .candidate-btn {
+      font-size: 16px;
+  }
+}
+
+@media (max-width: 580px) {
+  .container {
+      max-width: 350px;
+  }
+
+  .left img {
+      max-width: 120px;
+  }
+
+  .form-group input {
+      font-size: 12px;
+  }
+
+  .login-btn {
+      font-size: 14px;
+  }
+
+  .candidate-btn {
+      font-size: 14px;
+      padding: 10px 20px;
+  }
+}
